@@ -39,7 +39,7 @@ public class CartTest extends BaseTest {
 		productPage.openCart(cartProducts);
 
 		double actualSum = cartPage.getProductsSum();
-
+		
 		double displayedTotal = cartPage.getDisplayedTotal();
 		Assert.assertEquals(
 			    Math.round(displayedTotal * 100.0) / 100.0,

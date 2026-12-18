@@ -12,6 +12,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
+import utils.CommonUtils;
 import utils.WaitUtils;
 
 public class CartPage {
@@ -95,8 +96,9 @@ public class CartPage {
 	    double total = 0;
 
 	    for (WebElement price : prices) {
-	    	String amount = price.getText().replace("$", "");
-	    	total += Double.parseDouble(amount);
+	    	//String amount = price.getText().replace("$", "");
+	    	Double amount=CommonUtils.getFormattedAmount(price.getText());
+	    	total += amount;
 	    }
 
 	    return total;

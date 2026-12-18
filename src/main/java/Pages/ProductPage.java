@@ -2,6 +2,7 @@ package Pages;
 
 import java.util.List;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -71,18 +72,61 @@ public class ProductPage {
 				"(//android.widget.TextView[@resource-id=\"com.androidsample.generalstore:id/productAddCart\"])"));
 		products.get(0).click();
 		System.out.println("Products................." + products.size());
-		// Scroll down
+		
+		
+		//----------------------------------------------------------------------------------------------------------
+		
 		driver.findElement(
-				AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollForward()"));
+			    AppiumBy.androidUIAutomator(
+			        "new UiScrollable(new UiSelector().scrollable(true)).scrollForward()"
+			    )
+			);
 
-		// Get fresh elements after scroll
-		List<WebElement> nextProducts = driver
-				.findElements(AppiumBy.id("com.androidsample.generalstore:id/productAddCart"));
+			By addToCart = AppiumBy.id(
+			    "com.androidsample.generalstore:id/productAddCart"
+			);
 
-		// Click first visible ADD TO CART after scrolling
-		nextProducts.get(0).click();
-		nextProducts.get(1).click();
-		nextProducts.get(2).click();
+			int added = 0;
+
+			while (added < 3) {
+
+			    List<WebElement> nextProducts = driver.findElements(addToCart);
+
+			    boolean clicked = false;
+
+			    for (int i1 = 0; i1 < nextProducts.size(); i1++) {
+
+			        // Fetch fresh list before accessing an index
+			        nextProducts = driver.findElements(addToCart);
+
+			        if (i1 >= nextProducts.size()) {
+			            break;
+			        }
+
+			        WebElement button = nextProducts.get(i1);
+
+			        if (button.getText().equalsIgnoreCase("ADD TO CART")) {
+			            button.click();
+			            added++;
+			            clicked = true;
+			            break;
+			        }
+			    }
+
+			    if (added == 3) {
+			        break;
+			    }
+
+			    if (!clicked) {
+			        // Scroll to find additional products
+			        driver.findElement(
+			            AppiumBy.androidUIAutomator(
+			                "new UiScrollable(new UiSelector().scrollable(true)).scrollForward()"
+			            )
+			        );
+			    }
+			}
+		//----------------------------------------------------------------------------------------------------------
 
 		WebElement count = utils.waitForVisibility(AppiumBy.id("com.androidsample.generalstore:id/counterText"));
 		int c = Integer.parseInt(count.getText());
