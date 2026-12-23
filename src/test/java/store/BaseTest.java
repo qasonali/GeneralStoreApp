@@ -67,7 +67,6 @@ public class BaseTest {
 		productPage = new ProductPage(driver);
 		cartPage = new CartPage(driver);
 		utils = new WaitUtils(driver);
-
 	}
 
 	public void loginAndNavigateToProducts() {

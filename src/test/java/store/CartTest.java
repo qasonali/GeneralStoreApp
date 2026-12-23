@@ -5,6 +5,8 @@ import java.math.BigDecimal;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import Pages.CartPage;
+
 public class CartTest extends BaseTest {
 
 	@Test
@@ -34,18 +36,25 @@ public class CartTest extends BaseTest {
 
 		// Add products
 
-		int cartProducts = productPage.addProductsToCart(3);
+		int cartProducts = productPage.addProductsToCart();
 
 		productPage.openCart(cartProducts);
 
 		double actualSum = cartPage.getProductsSum();
-		
-		double displayedTotal = cartPage.getDisplayedTotal();
-		Assert.assertEquals(
-			    Math.round(displayedTotal * 100.0) / 100.0,
-			    Math.round(actualSum * 100.0) / 100.0
-			);
 
-	
+		double displayedTotal = cartPage.getDisplayedTotal();
+		Assert.assertEquals(Math.round(displayedTotal * 100.0) / 100.0, Math.round(actualSum * 100.0) / 100.0);
+
 	}
+
+	@Test
+	public void verifyTAndCPopup() {
+		loginAndNavigateToProducts();
+		int cartProducts = productPage.addProductsToCart();
+		productPage.openCart(cartProducts);
+		boolean isdisplayed = cartPage.getTAndC();
+		Assert.assertTrue(isdisplayed, "Terms and Conditions popup is not displayed");
+		cartPage.closeTermsPopup();
+	}
+
 }

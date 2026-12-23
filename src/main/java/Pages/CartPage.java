@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
@@ -60,58 +61,71 @@ public class CartPage {
 		return cartProducts.size();
 	}
 
-	public  String clickVisitWebsite() throws InterruptedException {
-	
+	public String clickVisitWebsite() throws InterruptedException {
+
 		utils.waitForClickable(AppiumBy.xpath(
 				"//android.widget.CheckBox[@text=\"Send me e-mails on discounts related to selected products in future\"]"))
 				.click();
-		utils.waitForClickable(AppiumBy.xpath("//android.widget.Button[@resource-id=\"com.androidsample.generalstore:id/btnProceed\"]")).click();
+		utils.waitForClickable(AppiumBy
+				.xpath("//android.widget.Button[@resource-id=\"com.androidsample.generalstore:id/btnProceed\"]"))
+				.click();
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
-		wait.until(d -> 
-		    "com.androidsample.generalstore".equals(
-		        ((AndroidDriver) d).getCurrentPackage()
-		    )
-		    && ((AndroidDriver) d).currentActivity().contains("WebViewActivity")
-		);
+		wait.until(d -> "com.androidsample.generalstore".equals(((AndroidDriver) d).getCurrentPackage())
+				&& ((AndroidDriver) d).currentActivity().contains("WebViewActivity"));
 
 		return driver.currentActivity();
 
 	}
-	
+
 	public String getTotalAmount() {
-		WebElement price=utils.waitForVisibility(AppiumBy.id("com.androidsample.generalstore:id/totalAmountLbl"));
-        String amount = price.getText().replace("$", "");
+		WebElement price = utils.waitForVisibility(AppiumBy.id("com.androidsample.generalstore:id/totalAmountLbl"));
+		String amount = price.getText().replace("$", "");
 
 		return amount;
 
-	
-}
+	}
+
 	public double getProductsSum() {
 
-	    List<WebElement> prices = driver.findElements(
-	            AppiumBy.id("com.androidsample.generalstore:id/productPrice"));
+		List<WebElement> prices = driver.findElements(AppiumBy.id("com.androidsample.generalstore:id/productPrice"));
 
-	    double total = 0;
+		double total = 0;
 
-	    for (WebElement price : prices) {
-	    	//String amount = price.getText().replace("$", "");
-	    	Double amount=CommonUtils.getFormattedAmount(price.getText());
-	    	total += amount;
-	    }
+		for (WebElement price : prices) {
+			// String amount = price.getText().replace("$", "");
+			Double amount = CommonUtils.getFormattedAmount(price.getText());
+			total += amount;
+		}
 
-	    return total;
+		return total;
 	}
 
 	public double getDisplayedTotal() {
 		// TODO Auto-generated method stub
 
-		    String total = driver.findElement(
-		            AppiumBy.id("com.androidsample.generalstore:id/totalAmountLbl"))
-		            .getText();
+		String total = driver.findElement(AppiumBy.id("com.androidsample.generalstore:id/totalAmountLbl")).getText();
 
-		    return Double.parseDouble(total.replace("$", ""));
-		}
+		return Double.parseDouble(total.replace("$", ""));
+	}
+
+	public boolean getTAndC() {
+		WebElement tnc = driver.findElement(AppiumBy.id("com.androidsample.generalstore:id/termsButton"));
+		CommonUtils.longPressAction(tnc, driver);
+		boolean isDisplayed=isTermsPopupDisplayed();
+		return isDisplayed;
+	}
+	
+	public boolean isTermsPopupDisplayed() {
+	    return utils.waitForVisibility(
+	        AppiumBy.id("com.androidsample.generalstore:id/alertTitle")).isDisplayed();
+	}
+	
+	public void closeTermsPopup() {
+	    utils.waitForClickable(
+	        AppiumBy.id("android:id/button1")
+	    ).click();
+	}
 
 }

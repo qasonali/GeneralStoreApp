@@ -67,7 +67,7 @@ public class ProductPage {
 		return toastMessage;
 	}
 
-	public int addProductsToCart(int i) {
+	public int addProductsToCart() {
 		List<WebElement> products = driver.findElements(AppiumBy.xpath(
 				"(//android.widget.TextView[@resource-id=\"com.androidsample.generalstore:id/productAddCart\"])"));
 		products.get(0).click();
